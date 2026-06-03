@@ -1,0 +1,249 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SolarApp</name>
+    </assembly>
+    <members>
+        <member name="P:SolarApp.Controls.ProductCard.Producto">
+            <summary>
+            Objeto Producto (SolarApp.Models). El Grid interno usa este objeto
+            como BindingContext para resolver sus propiedades directamente.
+            </summary>
+        </member>
+        <member name="P:SolarApp.Controls.ProductCard.TapCommand">
+            <summary>
+            Comando ejecutado al tocar la tarjeta.
+            Recibe el objeto Producto completo como parámetro.
+            </summary>
+        </member>
+        <member name="P:SolarApp.Controls.ProductCard.AddToCartCommand">
+            <summary>
+            Comando ejecutado al tocar el botón "+".
+            Recibe el objeto Producto completo como parámetro.
+            </summary>
+        </member>
+        <member name="M:SolarApp.Helpers.CreditInterestCalc.TotalWithInterest(System.Decimal,System.Int32,System.Double)">
+            <summary>
+            Calculates total payment with compound interest.
+            </summary>
+        </member>
+        <member name="M:SolarApp.Services.IAuthService.RegistrarAsync(System.String,System.String,System.String,System.String)">
+            <summary>Registra un nuevo cliente. Devuelve el cliente creado.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IAuthService.IniciarSesionAsync(System.String,System.String)">
+            <summary>Inicia sesión. Devuelve el cliente autenticado o null si falla.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IAuthService.EnviarRecuperacionAsync(System.String)">
+            <summary>Envía un correo de recuperación de contraseña.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IAuthService.CerrarSesionAsync">
+            <summary>Cierra la sesión del cliente actual.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IAuthService.ObtenerClienteActual">
+            <summary>Devuelve el cliente actualmente autenticado, o null si es invitado.</summary>
+        </member>
+        <member name="P:SolarApp.Services.IAuthService.EstaAutenticado">
+            <summary>Indica si hay un usuario autenticado (no invitado).</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.ObtenerCarritoAsync(System.Guid)">
+            <summary>Devuelve el carrito activo del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.AgregarItemAsync(System.Guid,SolarApp.Models.Producto,System.Int32)">
+            <summary>Agrega un producto al carrito. Si ya existe, incrementa la cantidad.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.EliminarItemAsync(System.Guid,System.Guid)">
+            <summary>Elimina un item del carrito por su ProductoId.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.ActualizarCantidadAsync(System.Guid,System.Guid,System.Int32)">
+            <summary>Actualiza la cantidad de un item existente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.VaciarCarritoAsync(System.Guid)">
+            <summary>Vacía el carrito completo del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.CalcularTotalesAsync(System.Guid)">
+            <summary>
+            Calcula el total con descuentos aplicados:
+            - 5% si algún item es de Electrónica
+            - 10% adicional si el subtotal supera $10,000 MXN
+            </summary>
+        </member>
+        <member name="M:SolarApp.Services.ICarritoService.ObtenerCantidadItemsAsync(System.Guid)">
+            <summary>Devuelve el número total de items en el carrito.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerProductosAsync">
+            <summary>Devuelve todos los productos disponibles.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerPorCategoriaAsync(System.Guid)">
+            <summary>Devuelve los productos filtrados por categoría.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.BuscarAsync(System.String)">
+            <summary>Busca productos cuyo nombre o marca contenga el texto.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerProductoAsync(System.Guid)">
+            <summary>Devuelve el detalle completo de un producto.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerCategoriasAsync">
+            <summary>Devuelve todas las categorías disponibles.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerDestacadosAsync">
+            <summary>Devuelve los productos destacados para el banner de inicio.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerOfertasMSIAsync">
+            <summary>Devuelve las ofertas MSI activas.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICatalogoService.ObtenerDescuentosAsync">
+            <summary>Devuelve los descuentos activos.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.ObtenerPerfilAsync(System.Guid)">
+            <summary>Devuelve el perfil completo del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.ActualizarPerfilAsync(SolarApp.Models.Cliente)">
+            <summary>Actualiza los datos del perfil del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.ObtenerDireccionesAsync(System.Guid)">
+            <summary>Devuelve las direcciones guardadas del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.AgregarDireccionAsync(System.Guid,SolarApp.Models.Direccion)">
+            <summary>Agrega una nueva dirección al cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.EliminarDireccionAsync(System.Guid,System.Guid)">
+            <summary>Elimina una dirección guardada.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.ObtenerFavoritosAsync(System.Guid)">
+            <summary>Devuelve los productos favoritos del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.AgregarFavoritoAsync(System.Guid,System.Guid)">
+            <summary>Agrega un producto a favoritos.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.EliminarFavoritoAsync(System.Guid,System.Guid)">
+            <summary>Elimina un producto de favoritos.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.ObtenerNotificacionesAsync(System.Guid)">
+            <summary>Devuelve las notificaciones del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IClienteService.MarcarNotificacionLeidaAsync(System.Guid)">
+            <summary>Marca una notificación como leída.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICreditoService.ObtenerCreditoAsync(System.Guid)">
+            <summary>Devuelve el crédito activo del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICreditoService.ObtenerTasaInteresAsync(System.Guid)">
+            <summary>
+            Devuelve la tasa de interés anual aplicable:
+            - 10% si BuenHistorial == true
+            - 12% si BuenHistorial == false
+            </summary>
+        </member>
+        <member name="M:SolarApp.Services.ICreditoService.ObtenerHistorialAsync(System.Guid)">
+            <summary>Devuelve el historial de movimientos de crédito.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICreditoService.ObtenerPagosAsync(System.Guid)">
+            <summary>Devuelve los pagos registrados al crédito.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICreditoService.TieneSaldoDisponibleAsync(System.Guid,System.Decimal)">
+            <summary>Verifica si el cliente tiene saldo suficiente para una compra.</summary>
+        </member>
+        <member name="M:SolarApp.Services.ICreditoService.AplicarCargoAsync(System.Guid,System.Decimal,System.String)">
+            <summary>Aplica un cargo al crédito del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IEnvioService.ObtenerEnvioAsync(System.Guid)">
+            <summary>Devuelve el envío asociado a un pedido.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IEnvioService.ObtenerEventosAsync(System.Guid)">
+            <summary>Devuelve el historial de eventos de seguimiento de un envío.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IEnvioService.ObtenerEstadoActualAsync(System.Guid)">
+            <summary>Devuelve el estado actual del envío.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IOrdenService.CrearOrdenAsync(System.Guid,System.Guid,SolarApp.Models.MetodoPago,System.Nullable{System.Int32})">
+            <summary>
+            Crea una nueva orden a partir del carrito activo del cliente.
+            Aplica los descuentos correspondientes y devuelve la orden creada.
+            </summary>
+        </member>
+        <member name="M:SolarApp.Services.IOrdenService.ObtenerPedidosAsync(System.Guid)">
+            <summary>Devuelve el historial de pedidos del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IOrdenService.ObtenerPedidoAsync(System.Guid)">
+            <summary>Devuelve el detalle de un pedido específico.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IOrdenService.ObtenerPedidosActivosAsync(System.Guid)">
+            <summary>Devuelve las órdenes activas (no entregadas ni canceladas).</summary>
+        </member>
+        <member name="M:SolarApp.Services.IOrdenService.CancelarPedidoAsync(System.Guid)">
+            <summary>Cancela un pedido si su estado lo permite.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IPagoService.ProcesarPagoAsync(System.Guid,System.Decimal,SolarApp.Models.MetodoPago,SolarApp.Models.Tarjeta,System.Nullable{System.Int32})">
+            <summary>
+            Procesa el pago de una orden.
+            Devuelve el Pago resultante con su estado (Aprobado / Rechazado).
+            </summary>
+        </member>
+        <member name="M:SolarApp.Services.IPagoService.ObtenerMetodosPagoAsync(System.Guid)">
+            <summary>Devuelve los métodos de pago guardados del cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IPagoService.GuardarMetodoPagoAsync(System.Guid,SolarApp.Models.MetodoPagoGuardado)">
+            <summary>Guarda un nuevo método de pago para el cliente.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IPagoService.EliminarMetodoPagoAsync(System.Guid,System.Guid)">
+            <summary>Elimina un método de pago guardado.</summary>
+        </member>
+        <member name="M:SolarApp.Services.IPagoService.CalcularPagoMensualMSI(System.Decimal,System.Int32,System.Double)">
+            <summary>Calcula el pago mensual para un monto con MSI.</summary>
+        </member>
+        <member name="T:SolarApp.Services.MockAuthService">
+            <summary>
+            Implementación mock de IAuthService.
+            Guarda usuarios en memoria (lista estática) durante la sesión de la app.
+            No hay backend: login, registro y recuperación son simulados.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockCarritoService">
+            <summary>
+            Implementación mock de ICarritoService.
+            Un carrito por cliente almacenado en memoria (Dictionary estático).
+            Aplica las reglas de descuento definidas en la interfaz.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockCatalogoService">
+            <summary>
+            Implementación mock de ICatalogoService.
+            Retorna productos y categorías de paneles solares cargados en memoria.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockClienteService">
+            <summary>
+            Perfil, direcciones, favoritos y notificaciones en memoria.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockCreditoService">
+            <summary>
+            Crédito, historial y pagos simulados en memoria.
+            El cliente demo tiene $50,000 MXN de crédito disponible.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockEnvioService">
+            <summary>
+            Devuelve un envío de prueba con timeline de seguimiento completo.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockOrdenService">
+            <summary>
+            Crea órdenes en memoria y mantiene historial de pedidos por cliente.
+            Usa MockCarritoService internamente para construir el detalle.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Services.MockPagoService">
+            <summary>
+            Simula el procesamiento de pagos. Siempre aprueba (mock).
+            Incluye un método de pago guardado demo.
+            </summary>
+        </member>
+        <member name="T:SolarApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

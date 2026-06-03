@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.SplashPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Accent}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <VerticalStackLayout Grid.Row="0"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="12">
+            <Border WidthRequest="100" HeightRequest="100"
+                   BackgroundColor="{StaticResource Primary}"
+                   HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="50" /></Border.StrokeShape>
+                <Label Text="☀" FontSize="48"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="{StaticResource Accent}" />
+            </Border>
+            <Label Text="Solarium"
+                   Style="{StaticResource HeadingLarge}"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center" />
+            <Label Text="Tienda Departamental Moderna"
+                   FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                   TextColor="#A0A8C0" HorizontalOptions="Center" />
+            <Label Text="TU ESTILO. TU MUNDO."
+                   FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                   TextColor="#606888" CharacterSpacing="3"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Padding="32,0,32,48" Spacing="12">
+            <Button Text="Iniciar Sesión" Style="{StaticResource ButtonPrimary}"
+                    Command="{Binding GoToLoginCommand}" />
+            <Button Text="Crear Cuenta" Style="{StaticResource ButtonOutline}"
+                    Command="{Binding GoToRegisterCommand}" />
+            <Label Text="Continuar como invitado →"
+                   FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                   TextColor="#606888" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ContinueAsGuestCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

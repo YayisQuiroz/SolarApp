@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.PurchaseHistoryPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}" Padding="16,14">
+            <HorizontalStackLayout Spacing="8">
+                <ImageButton Source="chevron_left.png"
+                             Command="{Binding GoBackCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="36" HeightRequest="36" />
+                <Label Text="Mis Pedidos"
+                       Style="{StaticResource HeadingMedium}"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Tabs Activos / Historial -->
+        <HorizontalStackLayout Grid.Row="1" Padding="16,10" Spacing="8">
+            <Border BackgroundColor="{StaticResource Accent}" Padding="14,6" Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                <Label Text="Activos" FontFamily="Inter" FontAttributes="Bold"
+                       FontSize="{StaticResource FontSizeMedium}" TextColor="#F5F0E8">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowActiveCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Border>
+            <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="14,6">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                <Label Text="Historial" FontFamily="Inter" FontAttributes="Bold"
+                       FontSize="{StaticResource FontSizeMedium}"
+                       TextColor="{StaticResource TextSecondary}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowHistoryCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Border>
+        </HorizontalStackLayout>
+
+        <!-- Lista de pedidos -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Orders}" Margin="16,0,16,16">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="0,0,0,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="8">
+
+                            <!-- Número + estado -->
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Grid.Column="0"
+                                       Text="{Binding OrderNumber}"
+                                       FontFamily="Inter" FontAttributes="Bold"
+                                       FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="{StaticResource Accent}" />
+                                <Border Grid.Column="1"
+                                       BackgroundColor="{Binding StatusBgColor}" Padding="10,4"
+                                       Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                                    <Label Text="{Binding StatusLabel}"
+                                           FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="10" TextColor="{Binding StatusTextColor}" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Resumen de artículos -->
+                            <Label Text="{Binding ItemsSummary}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                   TextColor="{StaticResource TextSecondary}" />
+
+                            <!-- Barra de progreso (solo activos) -->
+                            <Border BackgroundColor="{StaticResource Border}"
+                                   HeightRequest="6"
+                                   Padding="0" Stroke="Transparent"
+                                   IsVisible="{Binding IsActive}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="3" /></Border.StrokeShape>
+                                <BoxView BackgroundColor="{StaticResource Primary}"
+                                         HeightRequest="6"
+                                         WidthRequest="{Binding ProgressWidth}"
+                                         HorizontalOptions="Start" CornerRadius="3" />
+                            </Border>
+
+                            <!-- Etiquetas de etapas (solo activos) -->
+                            <Grid ColumnDefinitions="*, *, *, *" IsVisible="{Binding IsActive}">
+                                <Label Grid.Column="0" Text="Preparado"
+                                       FontFamily="Nunito" FontSize="9"
+                                       TextColor="{StaticResource TextTertiary}"
+                                       HorizontalOptions="Start" />
+                                <Label Grid.Column="1" Text="Enviado"
+                                       FontFamily="Nunito" FontSize="9"
+                                       TextColor="{StaticResource TextTertiary}"
+                                       HorizontalOptions="Center" />
+                                <Label Grid.Column="2" Text="{Binding CurrentStepLabel}"
+                                       FontFamily="Nunito" FontSize="9" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"
+                                       HorizontalOptions="Center" />
+                                <Label Grid.Column="3" Text="Entregado"
+                                       FontFamily="Nunito" FontSize="9"
+                                       TextColor="{StaticResource TextTertiary}"
+                                       HorizontalOptions="End" />
+                            </Grid>
+
+                            <!-- Fecha (historial) -->
+                            <Label Text="{Binding DateText}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                   TextColor="{StaticResource TextTertiary}"
+                                   IsVisible="{Binding IsDelivered}" />
+
+                            <!-- Entrega estimada (activos) -->
+                            <HorizontalStackLayout Spacing="6" IsVisible="{Binding IsActive}">
+                                <Label Text="🚚" FontSize="16" VerticalOptions="Center" />
+                                <Label FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       VerticalOptions="Center">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Est. entrega: " />
+                                            <Span Text="{Binding EstimatedDelivery}" FontAttributes="Bold" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenOrderCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

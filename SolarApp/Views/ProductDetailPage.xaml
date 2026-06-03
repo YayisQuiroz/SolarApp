@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.ProductDetailPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Imagen del producto -->
+                <Grid HeightRequest="240">
+                    <Border BackgroundColor="#F0E8D8"
+                           Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="0" /></Border.StrokeShape>
+                        <Label Text="{Binding CategoryIcon}" FontSize="96"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+
+                    <!-- Botón volver -->
+                    <ImageButton Source="chevron_left.png"
+                                 Command="{Binding GoBackCommand}"
+                                 BackgroundColor="#FFFFFFCC"
+                                 CornerRadius="20"
+                                 WidthRequest="40" HeightRequest="40"
+                                 HorizontalOptions="Start" VerticalOptions="Start"
+                                 Margin="12" />
+
+                    <!-- Wishlist -->
+                    <ImageButton Source="heart.png"
+                                 Command="{Binding ToggleWishlistCommand}"
+                                 BackgroundColor="#FFFFFFCC"
+                                 CornerRadius="20"
+                                 WidthRequest="40" HeightRequest="40"
+                                 HorizontalOptions="End" VerticalOptions="Start"
+                                 Margin="12" />
+
+                    <!-- Badge descuento -->
+                    <Border BackgroundColor="{StaticResource Error}" Padding="8,4"
+                           HorizontalOptions="Start" VerticalOptions="End"
+                           Margin="12" IsVisible="{Binding HasDiscount}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                        <Label Text="{Binding DiscountLabel}"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeXSmall}"
+                               FontAttributes="Bold" TextColor="White" />
+                    </Border>
+
+                    <!-- Badge MSI -->
+                    <Border BackgroundColor="{StaticResource Success}" Padding="8,4"
+                           HorizontalOptions="End" VerticalOptions="End"
+                           Margin="12" IsVisible="{Binding HasMsi}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                        <Label Text="{Binding MsiLabel}"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeXSmall}"
+                               FontAttributes="Bold" TextColor="White" />
+                    </Border>
+                </Grid>
+
+                <!-- Detalle -->
+                <VerticalStackLayout Padding="16,20,16,0" Spacing="0">
+
+                    <Label Text="{Binding Brand}"
+                           FontFamily="Inter" FontSize="{StaticResource FontSizeXSmall}"
+                           FontAttributes="Bold" TextColor="{StaticResource Primary}"
+                           CharacterSpacing="1" />
+
+                    <Label Text="{Binding ProductName}"
+                           FontFamily="Inter" FontSize="22" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"
+                           LineBreakMode="WordWrap" Margin="0,4,0,0" />
+
+                    <!-- Precios -->
+                    <HorizontalStackLayout Spacing="10" Margin="0,12,0,0">
+                        <Label Text="{Binding Price, StringFormat='${0:N0}'}"
+                               FontFamily="Inter" FontSize="28" FontAttributes="Bold"
+                               TextColor="{StaticResource Accent}" />
+                        <Label Text="{Binding OriginalPrice, StringFormat='${0:N0}'}"
+                               FontFamily="Nunito" FontSize="18"
+                               TextColor="{StaticResource TextTertiary}"
+                               TextDecorations="Strikethrough"
+                               VerticalOptions="End"
+                               IsVisible="{Binding HasDiscount}" />
+                    </HorizontalStackLayout>
+
+                    <!-- Banner MSI -->
+                    <Border BackgroundColor="#E8F5E9" Stroke="#C8E6C9" Padding="12,10" Margin="0,10,0,0"
+                           IsVisible="{Binding HasMsi}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="💳" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="{Binding MsiDescription}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                                   FontAttributes="Bold" TextColor="{StaticResource Success}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <!-- Promo $10K+ -->
+                    <Border BackgroundColor="#FFF8E6" Stroke="#F5DFA0" Padding="12,10" Margin="0,8,0,0"
+                           IsVisible="{Binding ShowBigPurchasePromo}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🏷" FontSize="16" VerticalOptions="Center" />
+                            <Label Text="Compra $10,000+ y obtén 10% adicional de descuento"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                   TextColor="#8A6600" LineBreakMode="WordWrap" />
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <!-- Descripción -->
+                    <Label Text="Descripción" Style="{StaticResource SectionLabel}" Margin="0,16,0,6" />
+                    <Label Text="{Binding Description}"
+                           FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                           TextColor="{StaticResource TextSecondary}"
+                           LineBreakMode="WordWrap" LineHeight="1.6" />
+
+                    <!-- Disponibilidad -->
+                    <Label Text="Disponibilidad" Style="{StaticResource SectionLabel}" Margin="0,16,0,6" />
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="{Binding StockText}"
+                               FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Label Grid.Column="1" Text="Disponible"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                               FontAttributes="Bold" TextColor="{StaticResource Success}" />
+                    </Grid>
+                    <Border BackgroundColor="{StaticResource Border}"
+                           HeightRequest="8"
+                           Padding="0" Margin="0,6,0,0" Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="4" /></Border.StrokeShape>
+                        <BoxView BackgroundColor="{StaticResource Success}"
+                                 HeightRequest="8"
+                                 WidthRequest="{Binding StockBarWidth}"
+                                 HorizontalOptions="Start" CornerRadius="4" />
+                    </Border>
+
+                    <!-- Cantidad + Agregar al carrito -->
+                    <Grid ColumnDefinitions="Auto, Auto, *" Margin="0,16,0,0" ColumnSpacing="16">
+                        <Label Grid.Column="0" Text="Cantidad:"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Column="1"
+                               BackgroundColor="White" Stroke="{StaticResource Border}" Padding="12,6">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="16">
+                                <Label Text="−" FontSize="20" FontAttributes="Bold"
+                                       TextColor="{StaticResource Accent}" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding DecreaseQtyCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="{Binding Quantity}"
+                                       FontFamily="Inter" FontSize="18" FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       VerticalOptions="Center"
+                                       MinimumWidthRequest="28" HorizontalOptions="Center" />
+                                <Label Text="+" FontSize="20" FontAttributes="Bold"
+                                       TextColor="{StaticResource Accent}" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding IncreaseQtyCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                        </Border>
+                        <Button Grid.Column="2" Text="🛒 Agregar"
+                                Style="{StaticResource ButtonAccent}"
+                                Command="{Binding AddToCartCommand}" />
+                    </Grid>
+
+                    <!-- Crédito disponible -->
+                    <Border BackgroundColor="#F0F4F8" Stroke="#D0D8E8" Padding="14,12" Margin="0,14,0,24">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <HorizontalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="💳" FontSize="16" VerticalOptions="Center" />
+                                <Label Text="Paga con crédito Solarium"
+                                       FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding AvailableCredit, StringFormat='Disp: ${0:N0}'}"
+                                   FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                                   FontAttributes="Bold" TextColor="{StaticResource Accent}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

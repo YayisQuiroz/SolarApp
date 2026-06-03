@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.CheckoutPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}" Padding="16,14">
+            <HorizontalStackLayout Spacing="8">
+                <ImageButton Source="chevron_left.png"
+                             Command="{Binding GoBackCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="36" HeightRequest="36" />
+                <Label Text="Checkout"
+                       Style="{StaticResource HeadingMedium}"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Step bar: Carrito(done) → Datos(active) → Pago → Confirm. -->
+        <Grid Grid.Row="1" Padding="16,12,16,4"
+              ColumnDefinitions="Auto, *, Auto, *, Auto, *, Auto">
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Success}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="✓" TextColor="White" FontAttributes="Bold" FontSize="12"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Carrito" FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource Success}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <BoxView Grid.Column="1" HeightRequest="2" BackgroundColor="{StaticResource Success}"
+                     VerticalOptions="Start" Margin="0,13" />
+            <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Primary}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="2" TextColor="{StaticResource Accent}" FontAttributes="Bold"
+                           FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Datos" FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <BoxView Grid.Column="3" HeightRequest="2" BackgroundColor="{StaticResource Border}"
+                     VerticalOptions="Start" Margin="0,13" />
+            <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Border}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="3" TextColor="{StaticResource TextTertiary}" FontAttributes="Bold"
+                           FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Pago" FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource TextTertiary}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <BoxView Grid.Column="5" HeightRequest="2" BackgroundColor="{StaticResource Border}"
+                     VerticalOptions="Start" Margin="0,13" />
+            <VerticalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Border}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="4" TextColor="{StaticResource TextTertiary}" FontAttributes="Bold"
+                           FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Confirm." FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource TextTertiary}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Formulario -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Dirección de entrega -->
+                <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="16,8,16,0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="📍 Dirección de entrega"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeMedium}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="CALLE Y NÚMERO" Style="{StaticResource FieldLabel}" />
+                            <Entry Text="{Binding Street}" Style="{StaticResource EntryField}" />
+                        </VerticalStackLayout>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="CIUDAD" Style="{StaticResource FieldLabel}" />
+                                <Entry Text="{Binding City}" Style="{StaticResource EntryField}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="CÓDIGO POSTAL" Style="{StaticResource FieldLabel}" />
+                                <Entry Text="{Binding ZipCode}" Keyboard="Numeric"
+                                       Style="{StaticResource EntryField}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="ESTADO" Style="{StaticResource FieldLabel}" />
+                            <Entry Text="{Binding State}" Style="{StaticResource EntryField}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tipo de envío -->
+                <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="16,10,16,0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="🚚 Tipo de envío"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeMedium}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Border BackgroundColor="#F0F4F8" Stroke="{StaticResource Accent}" Padding="12,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <Label Grid.Column="0" Text="✅" FontSize="18" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Margin="10,0" Spacing="2">
+                                    <Label Text="Express 24h" FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="{StaticResource FontSizeMedium}"
+                                           TextColor="{StaticResource TextPrimary}" />
+                                    <Label Text="Mañana antes de las 8pm" FontFamily="Nunito"
+                                           FontSize="{StaticResource FontSizeSmall}"
+                                           TextColor="{StaticResource TextTertiary}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="GRATIS" FontFamily="Inter"
+                                       FontAttributes="Bold" FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="{StaticResource Success}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                        <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="12,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <Label Grid.Column="0" Text="⭕" FontSize="18" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Margin="10,0" Spacing="2">
+                                    <Label Text="Estándar 3-5 días" FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="{StaticResource FontSizeMedium}"
+                                           TextColor="{StaticResource TextPrimary}" />
+                                    <Label Text="Entrega normal" FontFamily="Nunito"
+                                           FontSize="{StaticResource FontSizeSmall}"
+                                           TextColor="{StaticResource TextTertiary}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="$99" FontFamily="Inter"
+                                       FontAttributes="Bold" FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Resumen final -->
+                <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="16,10,16,16">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Resumen final" FontFamily="Inter"
+                               FontSize="{StaticResource FontSizeMedium}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0"
+                                   Text="{Binding ItemCount, StringFormat='{0} artículos'}"
+                                   Style="{StaticResource SummaryLabel}" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Total, StringFormat='${0:N0}'}"
+                                   Style="{StaticResource SummaryValue}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="Envío" Style="{StaticResource SummaryLabel}" />
+                            <Label Grid.Column="1" Text="GRATIS"
+                                   FontFamily="Inter" FontAttributes="Bold"
+                                   FontSize="{StaticResource FontSizeMedium}"
+                                   TextColor="{StaticResource Success}" />
+                        </Grid>
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource Border}" />
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="Total a pagar"
+                                   FontFamily="Inter" FontSize="16" FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Total, StringFormat='${0:N0}'}"
+                                   FontFamily="Inter" FontSize="16" FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botón continuar -->
+        <VerticalStackLayout Grid.Row="3" Padding="16,12,16,24" BackgroundColor="White">
+            <Button Text="Continuar al Pago →"
+                    Style="{StaticResource ButtonPrimary}"
+                    Command="{Binding GoToPaymentCommand}"
+                    FontSize="15" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

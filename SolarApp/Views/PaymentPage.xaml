@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.PaymentPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}" Padding="16,14">
+            <HorizontalStackLayout Spacing="8">
+                <ImageButton Source="chevron_left.png"
+                             Command="{Binding GoBackCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="36" HeightRequest="36" />
+                <Label Text="Pago" Style="{StaticResource HeadingMedium}"
+                       TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Step bar: todos done excepto 3=active -->
+        <Grid Grid.Row="1" Padding="16,12,16,4"
+              ColumnDefinitions="Auto, *, Auto, *, Auto, *, Auto">
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Success}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="✓" TextColor="White" FontAttributes="Bold" FontSize="12"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Carrito" FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource Success}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <BoxView Grid.Column="1" HeightRequest="2" BackgroundColor="{StaticResource Success}"
+                     VerticalOptions="Start" Margin="0,13" />
+            <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Success}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="✓" TextColor="White" FontAttributes="Bold" FontSize="12"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Datos" FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource Success}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <BoxView Grid.Column="3" HeightRequest="2" BackgroundColor="{StaticResource Success}"
+                     VerticalOptions="Start" Margin="0,13" />
+            <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Primary}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="3" TextColor="{StaticResource Accent}" FontAttributes="Bold"
+                           FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Pago" FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <BoxView Grid.Column="5" HeightRequest="2" BackgroundColor="{StaticResource Border}"
+                     VerticalOptions="Start" Margin="0,13" />
+            <VerticalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="2">
+                <Border BackgroundColor="{StaticResource Border}"
+                       WidthRequest="28" HeightRequest="28" Padding="0"
+                       Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="4" TextColor="{StaticResource TextTertiary}" FontAttributes="Bold"
+                           FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Confirm." FontFamily="Inter" FontSize="9" FontAttributes="Bold"
+                       TextColor="{StaticResource TextTertiary}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Tarjeta visual animada -->
+                <Border BackgroundColor="{StaticResource Accent}" Padding="20"
+                       Margin="16,12,16,0"
+                       Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="0">
+                        <!-- Chip EMV -->
+                        <Border BackgroundColor="{StaticResource Primary}"
+                            WidthRequest="40" HeightRequest="28"
+                            Stroke="Transparent"
+                            HorizontalOptions="Start" Margin="0,0,0,16">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5" />
+                            </Border.StrokeShape>
+                        </Border>
+                        <!-- Marca -->
+                        <Label Text="VISA" FontFamily="Inter" FontSize="22"
+                               FontAttributes="Bold" TextColor="{StaticResource Primary}"
+                               HorizontalOptions="End" Margin="0,-44,0,20" />
+                        <!-- Número -->
+                        <Label Text="{Binding CardNumberMasked}"
+                               FontFamily="Inter" FontSize="18"
+                               TextColor="White" CharacterSpacing="4" />
+                        <!-- Footer -->
+                        <Grid ColumnDefinitions="*, *, *" Margin="0,16,0,0">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="TITULAR" FontFamily="Inter" FontSize="9"
+                                       TextColor="#FFFFFF80" CharacterSpacing="1" />
+                                <Label Text="{Binding CardHolder}" FontFamily="Inter"
+                                       FontSize="13" FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="VENCE" FontFamily="Inter" FontSize="9"
+                                       TextColor="#FFFFFF80" CharacterSpacing="1" />
+                                <Label Text="{Binding CardExpiry}" FontFamily="Inter"
+                                       FontSize="13" FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                <Label Text="CVV" FontFamily="Inter" FontSize="9"
+                                       TextColor="#FFFFFF80" CharacterSpacing="1" />
+                                <Label Text="•••" FontFamily="Inter"
+                                       FontSize="13" FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Formulario de tarjeta -->
+                <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="16,10,16,0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="💳 Datos de tarjeta"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeMedium}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="NÚMERO DE TARJETA" Style="{StaticResource FieldLabel}" />
+                            <Entry Text="{Binding CardNumber}" Keyboard="Numeric"
+                                   Placeholder="0000 0000 0000 0000"
+                                   Style="{StaticResource EntryField}" MaxLength="19" />
+                        </VerticalStackLayout>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="VENCIMIENTO" Style="{StaticResource FieldLabel}" />
+                                <Entry Text="{Binding CardExpiry}" Placeholder="MM/AA"
+                                       Style="{StaticResource EntryField}" MaxLength="5" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="CVV" Style="{StaticResource FieldLabel}" />
+                                <Entry Text="{Binding CardCvv}" IsPassword="True"
+                                       Placeholder="•••" Keyboard="Numeric"
+                                       Style="{StaticResource EntryField}" MaxLength="4" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="NOMBRE DEL TITULAR" Style="{StaticResource FieldLabel}" />
+                            <Entry Text="{Binding CardHolder}"
+                                   Placeholder="Como aparece en la tarjeta"
+                                   Style="{StaticResource EntryField}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Meses sin intereses -->
+                <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="16,10,16,0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="📅 Meses sin intereses"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeMedium}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Grid ColumnDefinitions="*, *, *" ColumnSpacing="8">
+                            <!-- 1 pago -->
+                            <Border Grid.Column="0" Stroke="{StaticResource Accent}"
+                                   BackgroundColor="#F0F4F8" Padding="8,6">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="1" FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="16" TextColor="{StaticResource Accent}"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="{Binding Total, StringFormat='${0:N0}'}"
+                                           FontFamily="Nunito" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- 12 MSI -->
+                            <Border Grid.Column="1" Stroke="{StaticResource Success}"
+                                   BackgroundColor="#E8F5E9" Padding="8,6">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="12 MSI" FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="13" TextColor="{StaticResource Success}"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="{Binding Monthly12, StringFormat='${0:N0}/mes'}"
+                                           FontFamily="Nunito" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- 18 MSI -->
+                            <Border Grid.Column="2" Stroke="{StaticResource Border}"
+                                   BackgroundColor="White" Padding="8,6">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="18 MSI" FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="13" TextColor="{StaticResource TextPrimary}"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="{Binding Monthly18, StringFormat='${0:N0}/mes'}"
+                                           FontFamily="Nunito" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- SSL badge -->
+                <Border BackgroundColor="#F8FAF8" Stroke="{StaticResource Border}" Padding="14,12" Margin="16,10,16,16">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🔒" FontSize="22" VerticalOptions="Center" />
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Pago 100% seguro"
+                                   FontFamily="Inter" FontAttributes="Bold"
+                                   FontSize="{StaticResource FontSizeMedium}"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label Text="Encriptación SSL 256-bit"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                   TextColor="{StaticResource TextTertiary}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botón confirmar -->
+        <VerticalStackLayout Grid.Row="3" Padding="16,12,16,24" BackgroundColor="White">
+            <Button Text="{Binding ConfirmButtonText}"
+                    Style="{StaticResource ButtonPrimary}"
+                    Command="{Binding ConfirmPaymentCommand}"
+                    FontSize="15" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

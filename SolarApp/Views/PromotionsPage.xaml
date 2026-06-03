@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.PromotionsPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}" Padding="16,14">
+            <HorizontalStackLayout Spacing="8">
+                <ImageButton Source="chevron_left.png"
+                             Command="{Binding GoBackCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="36" HeightRequest="36" />
+                <Label Text="Promociones"
+                       Style="{StaticResource HeadingMedium}"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0" Padding="16,12,16,16">
+
+                <!-- Banner promo principal -->
+                <Border BackgroundColor="{StaticResource Accent}" Padding="20"
+                       Margin="0,0,0,12" Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🎉 Oferta de la semana"
+                               FontFamily="Inter" FontAttributes="Bold"
+                               FontSize="20" TextColor="{StaticResource Primary}" />
+                        <Label Text="Hasta 40% OFF en toda la línea de Electrónica. Descuento automático del 5% + 10% adicional en compras mayores a $10,000 MXN."
+                               FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                               TextColor="#A0A8C0" LineBreakMode="WordWrap" LineHeight="1.5" />
+                        <Button Text="Ver productos →"
+                                Style="{StaticResource ButtonPrimary}"
+                                Command="{Binding GoToCatalogCommand}"
+                                HorizontalOptions="Start" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Título sección reglas -->
+                <Label Text="REGLAS DE DESCUENTO"
+                       FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                       FontAttributes="Bold" TextColor="{StaticResource TextSecondary}"
+                       CharacterSpacing="1" Margin="0,0,0,8" />
+
+                <!-- Lista de reglas de descuento -->
+                <CollectionView ItemsSource="{Binding DiscountRules}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="0,0,0,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="{Binding Icon}" FontSize="32" VerticalOptions="Center" />
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding Title}"
+                                               FontFamily="Inter" FontAttributes="Bold"
+                                               FontSize="{StaticResource FontSizeMedium}"
+                                               TextColor="{StaticResource TextPrimary}" />
+                                        <Label Text="{Binding Description}"
+                                               FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               LineBreakMode="WordWrap" />
+                                        <Border BackgroundColor="{StaticResource Primary}" Padding="10,4"
+                                               Stroke="Transparent" HorizontalOptions="Start">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                                            <Label Text="{Binding DiscountLabel}"
+                                                   FontFamily="Inter" FontAttributes="Bold"
+                                                   FontSize="{StaticResource FontSizeSmall}"
+                                                   TextColor="{StaticResource Accent}" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

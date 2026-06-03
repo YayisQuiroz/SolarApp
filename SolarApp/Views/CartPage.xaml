@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.CartPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}"
+              Padding="16,14" ColumnDefinitions="Auto, *, Auto">
+            <ImageButton Grid.Column="0" Source="chevron_left.png"
+                         Command="{Binding GoBackCommand}"
+                         BackgroundColor="Transparent"
+                         WidthRequest="36" HeightRequest="36" />
+            <Label Grid.Column="1" Text="Mi Carrito"
+                   Style="{StaticResource HeadingMedium}"
+                   TextColor="{StaticResource Primary}"
+                   VerticalOptions="Center" Margin="8,0" />
+            <!-- FIX: ClearCartCommand existe en el ViewModel -->
+            <ImageButton Grid.Column="2" Source="trash.png"
+                         Command="{Binding ClearCartCommand}"
+                         BackgroundColor="Transparent"
+                         WidthRequest="28" HeightRequest="28" />
+        </Grid>
+
+        <!-- Lista de artículos -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Banner promo $10K+ -->
+                <Border BackgroundColor="#E8F5E9" Stroke="#C8E6C9" Padding="12,10"
+                       Margin="16,12,16,0"
+                       IsVisible="{Binding ShowBigPurchaseDiscount}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="🏷" FontSize="18" VerticalOptions="Center" />
+                        <Label Text="¡Compra supera $10,000 MXN → Descuento adicional del 10% aplicado!"
+                               FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                               FontAttributes="Bold" TextColor="{StaticResource Success}"
+                               LineBreakMode="WordWrap" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Carrito vacío -->
+                <!-- FIX: IsEmpty en lugar de CarritoVacio -->
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}"
+                                     HorizontalOptions="Center"
+                                     Padding="40" Spacing="12">
+                    <Label Text="🛒" FontSize="72" HorizontalOptions="Center" />
+                    <Label Text="Tu carrito está vacío"
+                           FontFamily="Inter" FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" HorizontalOptions="Center" />
+                    <Label Text="Agrega productos desde el catálogo"
+                           FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                           TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                    <Button Text="Ver Catálogo" Style="{StaticResource ButtonPrimary}"
+                            Command="{Binding GoToCatalogCommand}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+
+                <!-- Items -->
+                <!-- FIX: CartItems en lugar de Items -->
+                <CollectionView ItemsSource="{Binding CartItems}" Margin="16,10,16,0">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="12" Margin="0,0,0,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <Grid ColumnDefinitions="80, *" ColumnSpacing="12">
+                                    <Border Grid.Column="0"
+                                           BackgroundColor="#F0E8D8"
+                                           WidthRequest="72" HeightRequest="72"
+                                           Stroke="Transparent" Padding="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                        <!-- FIX: emoji genérico porque ItemCarrito no tiene CategoryIcon -->
+                                        <Label Text="📦" FontSize="34"
+                                               HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <!-- FIX: NombreProducto en lugar de ProductName -->
+                                        <Label Text="{Binding NombreProducto}"
+                                               FontFamily="Inter" FontSize="{StaticResource FontSizeMedium}"
+                                               FontAttributes="Bold" TextColor="{StaticResource TextPrimary}"
+                                               LineBreakMode="TailTruncation" />
+                                        <!-- FIX: PrecioUnitario en lugar de Price -->
+                                        <Label Text="{Binding PrecioUnitario, StringFormat='${0:N0}'}"
+                                               FontFamily="Inter" FontSize="16"
+                                               FontAttributes="Bold" TextColor="{StaticResource Accent}" />
+                                        <Grid ColumnDefinitions="Auto, *" Margin="0,6,0,0">
+                                            <Border Grid.Column="0"
+                                                   BackgroundColor="{StaticResource Background}" Padding="10,4" Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="6" /></Border.StrokeShape>
+                                                <HorizontalStackLayout Spacing="12">
+                                                    <Label Text="−" FontSize="16" FontAttributes="Bold"
+                                                           TextColor="{StaticResource Accent}">
+                                                        <Label.GestureRecognizers>
+                                                            <!-- FIX: DecreaseQtyCommand -->
+                                                            <TapGestureRecognizer
+                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DecreaseQtyCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Label.GestureRecognizers>
+                                                    </Label>
+                                                    <!-- FIX: Cantidad en lugar de Quantity -->
+                                                    <Label Text="{Binding Cantidad}"
+                                                           FontFamily="Inter" FontAttributes="Bold"
+                                                           FontSize="{StaticResource FontSizeMedium}"
+                                                           VerticalOptions="Center" />
+                                                    <Label Text="+" FontSize="16" FontAttributes="Bold"
+                                                           TextColor="{StaticResource Accent}">
+                                                        <Label.GestureRecognizers>
+                                                            <!-- FIX: IncreaseQtyCommand -->
+                                                            <TapGestureRecognizer
+                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IncreaseQtyCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Label.GestureRecognizers>
+                                                    </Label>
+                                                </HorizontalStackLayout>
+                                            </Border>
+                                            <!-- FIX: RemoveItemCommand en lugar de EliminarItemCommand -->
+                                            <ImageButton Grid.Column="1" Source="trash.png"
+                                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveItemCommand}"
+                                                         CommandParameter="{Binding .}"
+                                                         BackgroundColor="Transparent"
+                                                         HeightRequest="28" HorizontalOptions="End" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Resumen del pedido -->
+                <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="16" Margin="16,4,16,16">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="Resumen de Compra"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeMedium}"
+                               FontAttributes="Bold" TextColor="{StaticResource TextPrimary}"
+                               Margin="0,0,0,12" />
+
+                        <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,8">
+                            <Label Grid.Column="0" Text="Subtotal" Style="{StaticResource SummaryLabel}" />
+                            <Label Grid.Column="1" Text="{Binding Subtotal, StringFormat='${0:N0}'}" Style="{StaticResource SummaryValue}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,8"
+                              IsVisible="{Binding HasElectronicsDiscount}">
+                            <Label Grid.Column="0" Text="🏷 Desc. electrónica (5%)" Style="{StaticResource SummaryLabelGreen}" />
+                            <Label Grid.Column="1" Text="{Binding ElectronicsDiscount, StringFormat='−${0:N0}'}" Style="{StaticResource SummaryValueGreen}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,8"
+                              IsVisible="{Binding ShowBigPurchaseDiscount}">
+                            <Label Grid.Column="0" Text="🏷 Desc. compra $10K+ (10%)" Style="{StaticResource SummaryLabelGreen}" />
+                            <Label Grid.Column="1" Text="{Binding BigPurchaseDiscount, StringFormat='−${0:N0}'}" Style="{StaticResource SummaryValueGreen}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,8">
+                            <Label Grid.Column="0" Text="Envío" Style="{StaticResource SummaryLabel}" />
+                            <Label Grid.Column="1" Text="GRATIS"
+                                   FontFamily="Inter" FontAttributes="Bold"
+                                   FontSize="{StaticResource FontSizeMedium}"
+                                   TextColor="{StaticResource Success}" />
+                        </Grid>
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource Border}" Margin="0,8" />
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="Total"
+                                   FontFamily="Inter" FontSize="16"
+                                   FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="1" Text="{Binding Total, StringFormat='${0:N0}'}"
+                                   FontFamily="Inter" FontSize="16"
+                                   FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botón checkout -->
+        <VerticalStackLayout Grid.Row="2" Padding="16,12,16,24" BackgroundColor="White">
+            <!-- FIX: GoToCheckoutCommand + IsNotEmpty para habilitarlo -->
+            <Button Text="Proceder al Pago →"
+                    Style="{StaticResource ButtonPrimary}"
+                    Command="{Binding GoToCheckoutCommand}"
+                    FontSize="15" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

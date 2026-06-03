@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.RegisterPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <Grid RowDefinitions="220, *">
+
+            <!-- Header -->
+            <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}" Padding="24,40,24,24">
+                <VerticalStackLayout VerticalOptions="End" Spacing="4">
+                    <Label Text="← Volver" FontFamily="Nunito"
+                           FontSize="{StaticResource FontSizeMedium}"
+                           TextColor="#A0A8C0" Margin="0,0,0,8">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label Text="Crea tu cuenta" Style="{StaticResource HeadingLarge}"
+                           TextColor="{StaticResource Primary}" />
+                    <Label Text="Únete a la familia Solarium"
+                           FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                           TextColor="#A0A8C0" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Formulario -->
+            <VerticalStackLayout Grid.Row="1" Padding="24,28,24,24" Spacing="16">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="NOMBRE COMPLETO" Style="{StaticResource FieldLabel}" />
+                    <Entry Placeholder="Ana García López"
+                           Text="{Binding FullName}" Style="{StaticResource EntryField}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="CORREO ELECTRÓNICO" Style="{StaticResource FieldLabel}" />
+                    <Entry Placeholder="ana@correo.com" Keyboard="Email"
+                           Text="{Binding Email}" Style="{StaticResource EntryField}" />
+                </VerticalStackLayout>
+
+                <!-- Password con reglas -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="CONTRASEÑA" Style="{StaticResource FieldLabel}" />
+                    <Entry Placeholder="Mín. 8 caracteres" IsPassword="True"
+                           Text="{Binding Password}" Style="{StaticResource EntryField}" />
+                    <Border BackgroundColor="#F0F4F0" Stroke="#E0E8E0" Padding="12,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Rule_Length}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeXSmall}"
+                                   TextColor="{Binding Rule_LengthColor}" />
+                            <Label Text="{Binding Rule_Upper}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeXSmall}"
+                                   TextColor="{Binding Rule_UpperColor}" />
+                            <Label Text="{Binding Rule_Lower}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeXSmall}"
+                                   TextColor="{Binding Rule_LowerColor}" />
+                            <Label Text="{Binding Rule_Number}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeXSmall}"
+                                   TextColor="{Binding Rule_NumberColor}" />
+                            <Label Text="{Binding Rule_Special}"
+                                   FontFamily="Nunito" FontSize="{StaticResource FontSizeXSmall}"
+                                   TextColor="{Binding Rule_SpecialColor}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="CONFIRMAR CONTRASEÑA" Style="{StaticResource FieldLabel}" />
+                    <Entry Placeholder="Repite tu contraseña" IsPassword="True"
+                           Text="{Binding ConfirmPassword}" Style="{StaticResource EntryField}" />
+                </VerticalStackLayout>
+
+                <Button Text="Crear Cuenta" Style="{StaticResource ButtonPrimary}"
+                        Command="{Binding RegisterCommand}"
+                        IsEnabled="{Binding IsFormValid}" />
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="¿Ya tienes cuenta?"
+                           FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="Inicia sesión"
+                           FontFamily="Nunito" FontSize="{StaticResource FontSizeMedium}"
+                           FontAttributes="Bold" TextColor="{StaticResource Primary}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

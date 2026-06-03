@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SolarApp.Controls"
+             x:Class="SolarApp.Views.CatalogPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Header con búsqueda -->
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource Accent}">
+            <Grid Padding="16,14" ColumnDefinitions="Auto, *, Auto">
+                <ImageButton Grid.Column="0"
+                             Source="chevron_left.png"
+                             Command="{Binding GoBackCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="36" HeightRequest="36" />
+                <Label Grid.Column="1" Text="Catálogo"
+                       Style="{StaticResource HeadingMedium}"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" Margin="8,0" />
+                <ImageButton Grid.Column="2"
+                             Source="filter.png"
+                             Command="{Binding OpenFilterCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="28" HeightRequest="28" />
+            </Grid>
+            <Border Margin="16,0,16,14"
+                   BackgroundColor="Transparent"
+                   Stroke="#FFFFFF30" Padding="12,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto, *">
+                    <Label Grid.Column="0"
+                        Text="🔍"
+                        FontSize="18"
+                        TextColor="#FFFFFF70"
+                        VerticalOptions="Center" />
+                    <Entry Grid.Column="1"
+                        Placeholder="Buscar en catálogo..."
+                        PlaceholderColor="#FFFFFF50"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Text="{Binding SearchQuery}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Contenido -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Chips de categorías -->
+                <ScrollView Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Never"
+                            Padding="16,10,16,4">
+                    <HorizontalStackLayout Spacing="8"
+                                           BindableLayout.ItemsSource="{Binding Categories}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                                       Stroke="{Binding IsSelected, Converter={StaticResource BoolToBorderConverter}}" Padding="14,8">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="{Binding Icon}" FontSize="18" VerticalOptions="Center" />
+                                        <Label Text="{Binding Name}"
+                                               FontFamily="Inter"
+                                               FontSize="{StaticResource FontSizeSmall}"
+                                               FontAttributes="Bold"
+                                               TextColor="{Binding IsSelected, Converter={StaticResource BoolToTextConverter}}"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectCategoryCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <!-- Filtros activos -->
+                <ScrollView Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Never"
+                            Padding="16,4,16,4">
+                    <HorizontalStackLayout Spacing="8"
+                                           BindableLayout.ItemsSource="{Binding ActiveFilters}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="{StaticResource Accent}" Padding="12,5"
+                                       Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                                    <Label Text="{Binding Label}"
+                                           FontFamily="Inter"
+                                           FontSize="{StaticResource FontSizeXSmall}"
+                                           FontAttributes="Bold"
+                                           TextColor="#F5F0E8" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <!-- Resultado count -->
+                <Label Text="{Binding ResultCount, StringFormat='{0} resultados'}"
+                       FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                       TextColor="{StaticResource TextTertiary}"
+                       Padding="16,4,16,0" />
+
+                <!-- Grid de productos -->
+                <CollectionView ItemsSource="{Binding Products}" Margin="16,8,16,8">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                         Span="2"
+                                         HorizontalItemSpacing="12"
+                                         VerticalItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <controls:ProductCard
+                                Producto="{Binding .}"
+                                TapCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenProductCommand}"
+                                AddToCartCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AddToCartCommand}" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

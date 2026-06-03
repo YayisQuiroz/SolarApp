@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SolarApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:SolarApp.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False">
+
+    <!--
+    ══════════════════════════════════════════════════════════════
+     SECCIÓN 1 — AUTH (sin TabBar, sin NavBar)
+    ══════════════════════════════════════════════════════════════
+    -->
+    <ShellContent
+        Route="SplashPage"
+        Shell.NavBarIsVisible="False"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate views:SplashPage}" />
+
+    <ShellContent
+        Route="LoginPage"
+        Shell.NavBarIsVisible="False"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <ShellContent
+        Route="RegisterPage"
+        Shell.NavBarIsVisible="False"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate views:RegisterPage}" />
+
+    <ShellContent
+        Route="RecoverPasswordPage"
+        Shell.NavBarIsVisible="False"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate views:RecoverPasswordPage}" />
+
+    <!--
+    ══════════════════════════════════════════════════════════════
+     SECCIÓN 2 — MAIN TAB BAR
+    ══════════════════════════════════════════════════════════════
+    -->
+    <TabBar Route="MainTabs"
+            Shell.NavBarIsVisible="False">
+
+        <Tab Title="Inicio" Icon="tab_home.png">
+            <ShellContent
+                Route="CatalogPage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:CatalogPage}" />
+        </Tab>
+
+        <Tab Title="Carrito" Icon="tab_cart.png">
+            <ShellContent
+                Route="CartPage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:CartPage}" />
+        </Tab>
+
+        <Tab Title="Pedidos" Icon="tab_orders.png">
+            <ShellContent
+                Route="PurchaseHistoryPage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:PurchaseHistoryPage}" />
+        </Tab>
+
+        <Tab Title="Perfil" Icon="tab_profile.png">
+            <ShellContent
+                Route="ProfilePage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+
+        <Tab Title="Promociones" Icon="tab_promo.png">
+            <ShellContent
+                Route="PromotionsPage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:PromotionsPage}" />
+        </Tab>
+
+        <!-- DEMO: Confirmación de compra visible directamente en el TabBar -->
+        <Tab Title="Confirmación" Icon="tab_orders.png">
+            <ShellContent
+                Route="PurchaseConfirmationPage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:PurchaseConfirmationPage}" />
+        </Tab>
+
+        <!-- DEMO: Crédito visible directamente en el TabBar -->
+        <Tab Title="Crédito" Icon="tab_profile.png">
+            <ShellContent
+                Route="CreditPage"
+                Shell.NavBarIsVisible="False"
+                ContentTemplate="{DataTemplate views:CreditPage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

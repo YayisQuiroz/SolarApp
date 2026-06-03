@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolarApp.Views.CreditPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource Accent}" Padding="16,14">
+            <HorizontalStackLayout Spacing="8">
+                <ImageButton Source="chevron_left.png"
+                             Command="{Binding GoBackCommand}"
+                             BackgroundColor="Transparent"
+                             WidthRequest="36" HeightRequest="36" />
+                <Label Text="Historial de Crédito"
+                       Style="{StaticResource HeadingMedium}"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Tarjeta resumen de crédito -->
+                <Border BackgroundColor="{StaticResource Accent}" Padding="20"
+                       Margin="16,12,16,0" Stroke="Transparent">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Crédito Disponible"
+                               FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                               TextColor="#A0A8C0" />
+                        <Label Text="{Binding AvailableCredit, StringFormat='${0:N0}'}"
+                               FontFamily="Inter" FontSize="34" FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+
+                        <Grid ColumnDefinitions="*, *, *" Margin="0,8,0,0">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Límite" FontFamily="Inter" FontSize="10"
+                                       TextColor="#FFFFFF70" />
+                                <Label Text="{Binding TotalCredit, StringFormat='${0:N0}'}"
+                                       FontFamily="Inter" FontAttributes="Bold"
+                                       FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Usado" FontFamily="Inter" FontSize="10"
+                                       TextColor="#FFFFFF70" />
+                                <Label Text="{Binding UsedCredit, StringFormat='${0:N0}'}"
+                                       FontFamily="Inter" FontAttributes="Bold"
+                                       FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                <Label Text="Tasa anual" FontFamily="Inter" FontSize="10"
+                                       TextColor="#FFFFFF70" />
+                                <Label Text="{Binding InterestRate, StringFormat='{0}%'}"
+                                       FontFamily="Inter" FontAttributes="Bold"
+                                       FontSize="{StaticResource FontSizeMedium}"
+                                       TextColor="{StaticResource Primary}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Banner buen historial -->
+                        <Border BackgroundColor="#1A4A1A"
+                               Padding="12,8" Stroke="Transparent"
+                               IsVisible="{Binding HasGoodHistory}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="⭐" FontSize="16" VerticalOptions="Center" />
+                                <Label Text="Buen historial de pago → Tasa reducida 12% → 10%"
+                                       FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                       TextColor="#90EE90" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Encabezado movimientos -->
+                <Label Text="MOVIMIENTOS RECIENTES"
+                       FontFamily="Inter" FontSize="{StaticResource FontSizeSmall}"
+                       FontAttributes="Bold" TextColor="{StaticResource TextSecondary}"
+                       CharacterSpacing="1" Padding="16,16,16,6" />
+
+                <!-- Lista de movimientos -->
+                <CollectionView ItemsSource="{Binding Movements}" Margin="16,0,16,16">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="White" Stroke="{StaticResource Border}" Padding="12" Margin="0,0,0,8">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                <Grid ColumnDefinitions="48, *, Auto" ColumnSpacing="12">
+
+                                    <!-- Icono -->
+                                    <Border Grid.Column="0"
+                                           BackgroundColor="{Binding IconBgColor}" WidthRequest="44" HeightRequest="44"
+                                           Stroke="Transparent" Padding="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                        <Label Text="{Binding Icon}" FontSize="22"
+                                               HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+
+                                    <!-- Info -->
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Title}"
+                                               FontFamily="Inter" FontAttributes="Bold"
+                                               FontSize="{StaticResource FontSizeMedium}"
+                                               TextColor="{StaticResource TextPrimary}" />
+                                        <Label Text="{Binding DateText}"
+                                               FontFamily="Nunito" FontSize="{StaticResource FontSizeSmall}"
+                                               TextColor="{StaticResource TextTertiary}" />
+                                        <Border BackgroundColor="{Binding StatusBgColor}" Padding="8,3"
+                                               Stroke="Transparent" HorizontalOptions="Start">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                                            <Label Text="{Binding StatusLabel}"
+                                                   FontFamily="Inter" FontAttributes="Bold"
+                                                   FontSize="10" TextColor="{Binding StatusTextColor}" />
+                                        </Border>
+                                    </VerticalStackLayout>
+
+                                    <!-- Monto -->
+                                    <Label Grid.Column="2"
+                                           Text="{Binding AmountText}"
+                                           FontFamily="Inter" FontAttributes="Bold"
+                                           FontSize="15" TextColor="{Binding AmountColor}"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

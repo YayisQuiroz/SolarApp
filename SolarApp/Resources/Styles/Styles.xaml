@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         FONT SIZES
+    ══════════════════════════════════════════════════════════════════════════ -->
+    <x:Double x:Key="FontSizeXSmall">11</x:Double>
+    <x:Double x:Key="FontSizeSmall">12</x:Double>
+    <x:Double x:Key="FontSizeMedium">14</x:Double>
+    <x:Double x:Key="FontSizeLarge">16</x:Double>
+    <x:Double x:Key="FontSizeXLarge">20</x:Double>
+    <x:Double x:Key="FontSizeXXLarge">26</x:Double>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         LABELS
+    ══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Título grande (splash, headers) -->
+    <Style x:Key="HeadingLarge" TargetType="Label">
+        <Setter Property="FontFamily"  Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"    Value="28"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor"   Value="{StaticResource TextPrimary}"/>
+    </Style>
+
+    <!-- Título mediano (headers de páginas) -->
+    <Style x:Key="HeadingMedium" TargetType="Label">
+        <Setter Property="FontFamily"  Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"    Value="20"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor"   Value="{StaticResource TextPrimary}"/>
+    </Style>
+
+    <!-- Título pequeño (secciones) -->
+    <Style x:Key="HeadingSmall" TargetType="Label">
+        <Setter Property="FontFamily"  Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"    Value="16"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor"   Value="{StaticResource TextPrimary}"/>
+    </Style>
+
+    <!-- Etiqueta de sección (uppercase, pequeña) -->
+    <Style x:Key="SectionLabel" TargetType="Label">
+        <Setter Property="FontFamily"      Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeSmall}"/>
+        <Setter Property="FontAttributes"  Value="Bold"/>
+        <Setter Property="TextColor"       Value="{StaticResource TextSecondary}"/>
+        <Setter Property="CharacterSpacing" Value="0.8"/>
+    </Style>
+
+    <!-- Etiqueta de campo de formulario -->
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="FontFamily"      Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeXSmall}"/>
+        <Setter Property="FontAttributes"  Value="Bold"/>
+        <Setter Property="TextColor"       Value="{StaticResource Accent}"/>
+        <Setter Property="CharacterSpacing" Value="0.8"/>
+    </Style>
+
+    <!-- Fila de resumen (label izquierda) -->
+    <Style x:Key="SummaryLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansRegular"/>
+        <Setter Property="FontSize"   Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="TextColor"  Value="{StaticResource TextSecondary}"/>
+    </Style>
+
+    <!-- Fila de resumen (valor derecha) -->
+    <Style x:Key="SummaryValue" TargetType="Label">
+        <Setter Property="FontFamily"     Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"       Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor"      Value="{StaticResource TextPrimary}"/>
+    </Style>
+
+    <!-- Fila de resumen verde (descuentos) -->
+    <Style x:Key="SummaryLabelGreen" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansRegular"/>
+        <Setter Property="FontSize"   Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="TextColor"  Value="{StaticResource Success}"/>
+    </Style>
+
+    <Style x:Key="SummaryValueGreen" TargetType="Label">
+        <Setter Property="FontFamily"     Value="OpenSansSemibold"/>
+        <Setter Property="FontSize"       Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor"      Value="{StaticResource Success}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BUTTONS
+    ══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Botón principal dorado -->
+    <Style x:Key="ButtonPrimary" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}"/>
+        <Setter Property="TextColor"       Value="{StaticResource Accent}"/>
+        <Setter Property="FontFamily"      Value="OpenSansSemibold"/>
+        <Setter Property="FontAttributes"  Value="Bold"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeLarge}"/>
+        <Setter Property="CornerRadius"    Value="10"/>
+        <Setter Property="Padding"         Value="0,14"/>
+        <Setter Property="HeightRequest"   Value="50"/>
+    </Style>
+
+    <!-- Botón secundario outline -->
+    <Style x:Key="ButtonOutline" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="TextColor"       Value="{StaticResource Accent}"/>
+        <Setter Property="BorderColor"     Value="{StaticResource Accent}"/>
+        <Setter Property="BorderWidth"     Value="1.5"/>
+        <Setter Property="FontFamily"      Value="OpenSansSemibold"/>
+        <Setter Property="FontAttributes"  Value="Bold"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="CornerRadius"    Value="10"/>
+        <Setter Property="Padding"         Value="0,13"/>
+        <Setter Property="HeightRequest"   Value="50"/>
+    </Style>
+
+    <!-- Botón de acento (azul marino) -->
+    <Style x:Key="ButtonAccent" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Accent}"/>
+        <Setter Property="TextColor"       Value="{StaticResource Primary}"/>
+        <Setter Property="FontFamily"      Value="OpenSansSemibold"/>
+        <Setter Property="FontAttributes"  Value="Bold"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="CornerRadius"    Value="10"/>
+        <Setter Property="Padding"         Value="0,14"/>
+        <Setter Property="HeightRequest"   Value="50"/>
+    </Style>
+
+    <!-- Botón de error (rojo) -->
+    <Style x:Key="ButtonDanger" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="#FDE8E8"/>
+        <Setter Property="TextColor"       Value="{StaticResource Error}"/>
+        <Setter Property="BorderColor"     Value="#F5C6C6"/>
+        <Setter Property="BorderWidth"     Value="1.5"/>
+        <Setter Property="FontFamily"      Value="OpenSansSemibold"/>
+        <Setter Property="FontAttributes"  Value="Bold"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="CornerRadius"    Value="10"/>
+        <Setter Property="Padding"         Value="0,13"/>
+        <Setter Property="HeightRequest"   Value="50"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ENTRIES (campos de formulario)
+    ══════════════════════════════════════════════════════════════════════════ -->
+
+    <Style x:Key="EntryField" TargetType="Entry">
+        <Setter Property="BackgroundColor"   Value="{StaticResource White}"/>
+        <Setter Property="TextColor"         Value="{StaticResource TextPrimary}"/>
+        <Setter Property="PlaceholderColor"  Value="{StaticResource TextTertiary}"/>
+        <Setter Property="FontFamily"        Value="OpenSansRegular"/>
+        <Setter Property="FontSize"          Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="HeightRequest"     Value="48"/>
+        <Setter Property="Margin"            Value="0"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ESTILOS GLOBALES (sin x:Key = aplican a todos los elementos del tipo)
+    ══════════════════════════════════════════════════════════════════════════ -->
+
+    <Style TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{StaticResource Primary}"/>
+    </Style>
+
+    <Style TargetType="IndicatorView">
+        <Setter Property="IndicatorColor"         Value="{StaticResource Gray200}"/>
+        <Setter Property="SelectedIndicatorColor" Value="{StaticResource Accent}"/>
+    </Style>
+
+    <Style TargetType="Border">
+        <Setter Property="Stroke"          Value="{StaticResource BorderColor}"/>
+        <Setter Property="StrokeShape"     Value="Rectangle"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+    </Style>
+
+    <Style TargetType="BoxView">
+        <Setter Property="BackgroundColor" Value="{StaticResource BorderColor}"/>
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="TextColor"       Value="{StaticResource White}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}"/>
+        <Setter Property="FontFamily"      Value="OpenSansRegular"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="BorderWidth"     Value="0"/>
+        <Setter Property="CornerRadius"    Value="8"/>
+        <Setter Property="Padding"         Value="14,10"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+        <Setter Property="MinimumWidthRequest"  Value="44"/>
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="TextColor"        Value="{StaticResource TextPrimary}"/>
+        <Setter Property="BackgroundColor"  Value="Transparent"/>
+        <Setter Property="FontFamily"       Value="OpenSansRegular"/>
+        <Setter Property="FontSize"         Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextTertiary}"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+        <Setter Property="MinimumWidthRequest"  Value="44"/>
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor"       Value="{StaticResource TextPrimary}"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+        <Setter Property="FontFamily"      Value="OpenSansRegular"/>
+        <Setter Property="FontSize"        Value="{StaticResource FontSizeMedium}"/>
+    </Style>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="BackgroundColor"  Value="{StaticResource Background}"/>
+    </Style>
+
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor"     Value="{StaticResource Accent}"/>
+        <Setter Property="Shell.ForegroundColor"     Value="{StaticResource Primary}"/>
+        <Setter Property="Shell.TitleColor"          Value="{StaticResource Primary}"/>
+        <Setter Property="Shell.NavBarHasShadow"     Value="False"/>
+        <Setter Property="Shell.TabBarBackgroundColor"   Value="{StaticResource White}"/>
+        <Setter Property="Shell.TabBarForegroundColor"   Value="{StaticResource Primary}"/>
+        <Setter Property="Shell.TabBarTitleColor"        Value="{StaticResource Primary}"/>
+        <Setter Property="Shell.TabBarUnselectedColor"   Value="{StaticResource TextTertiary}"/>
+    </Style>
+
+    <Style TargetType="NavigationPage">
+        <Setter Property="BarBackgroundColor" Value="{StaticResource Accent}"/>
+        <Setter Property="BarTextColor"       Value="{StaticResource Primary}"/>
+    </Style>
+
+    <Style TargetType="ImageButton">
+        <Setter Property="Opacity"       Value="1"/>
+        <Setter Property="BorderColor"   Value="Transparent"/>
+        <Setter Property="BorderWidth"   Value="0"/>
+        <Setter Property="CornerRadius"  Value="0"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+        <Setter Property="MinimumWidthRequest"  Value="44"/>
+    </Style>
+
+    <Style TargetType="RefreshView">
+        <Setter Property="RefreshColor" Value="{StaticResource Primary}"/>
+    </Style>
+
+    <Style TargetType="SearchBar">
+        <Setter Property="TextColor"         Value="{StaticResource TextPrimary}"/>
+        <Setter Property="PlaceholderColor"  Value="{StaticResource TextTertiary}"/>
+        <Setter Property="BackgroundColor"   Value="Transparent"/>
+        <Setter Property="FontFamily"        Value="OpenSansRegular"/>
+        <Setter Property="FontSize"          Value="{StaticResource FontSizeMedium}"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+        <Setter Property="MinimumWidthRequest"  Value="44"/>
+    </Style>
+
+</ResourceDictionary>
